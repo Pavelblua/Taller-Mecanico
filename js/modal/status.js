@@ -40,6 +40,7 @@ function cerrarModalDetail() {
     getModalDetail()?.hide();
 }
 
+
 document.addEventListener('hide.bs.modal', (event) => {
     const modalEl = event.target;
     if (modalEl.contains(document.activeElement)) {

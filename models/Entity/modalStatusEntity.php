@@ -9,7 +9,10 @@ class modalStatusEntity
     private $color;
     private $icon;
     private $type_button;
+    private $type_button_ok;
     private $text_color;
+    private $functionjs_ok;
+    private $id_functionJs_ok;
 
     public function getTitle()
     {
@@ -66,6 +69,17 @@ class modalStatusEntity
         return $this;
     }
 
+    public function getType_button_ok()
+    {
+        return $this->type_button_ok;
+    }
+
+    public function setType_button_ok($type_button_ok)
+    {
+        $this->type_button_ok = $type_button_ok;
+        return $this;
+    }
+
     public function getText_color()
     {
         return $this->text_color;
@@ -74,6 +88,28 @@ class modalStatusEntity
     public function setText_color($text_color)
     {
         $this->text_color = $text_color;
+        return $this;
+    }
+
+    public function getFunctionjs_ok()
+    {
+        return $this->functionjs_ok;
+    }
+
+    public function setFunctionjs_ok($functionjs_ok)
+    {
+        $this->functionjs_ok = $functionjs_ok;
+        return $this;
+    }
+
+    public function getId_functionJs_ok()
+    {
+        return $this->id_functionJs_ok;
+    }
+
+    public function setId_functionJs_ok($id_functionJs_ok)
+    {
+        $this->id_functionJs_ok = $id_functionJs_ok;
         return $this;
     }
 }

@@ -283,7 +283,7 @@ class forms
             
             </div>
         </div>        
-        <div class="table-responsive" id="table">
+        <div class="table-responsive table-scroll" id="table">
             
         </div>
         </div>';
@@ -316,7 +316,7 @@ class forms
             
             </div>
         </div>        
-        <div class="table-responsive" id="table">
+        <div class="table-responsive table-scroll" id="table">
             
         </div>
         </div>';
@@ -349,7 +349,7 @@ class forms
             
             </div>
         </div>        
-        <div class="table-responsive" id="table">
+        <div class="table-responsive table-scroll" id="table">
             
         </div>
         </div>';
@@ -382,7 +382,7 @@ class forms
             
             </div>
         </div>        
-        <div class="table-responsive" id="table">
+        <div class="table-responsive table-scroll" id="table">
             
         </div>
         </div>';

@@ -33,4 +33,16 @@ function newUser(){
     ejectAjax(url, data, div);
  }
 
+ function administratorRols(){
+    var url = "./plantillas/rolesPermissions/administratorRols.php";
+    var data = "";
+    var div = "#contenidodinamico";
+    ejectAjax(url, data, div);
+ }
  
+ function administratorPermissions(){
+    var url = "./plantillas/rolesPermissions/administratorPermissions.php";
+    var data = "";
+    var div = "#contenidodinamico";
+    ejectAjax(url, data, div);
+ }

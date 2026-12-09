@@ -8,7 +8,7 @@ class config
     public function type_config($ta){
         $credentials = array();
         if($ta =="test"){
-            $credentials['DB_HOST'] = 'localhost';
+            $credentials['DB_HOST'] = '127.0.0.1';
             $credentials['DB_USER'] ='root';
             $credentials['DB_PASSWORD'] ='';
             $credentials['DB_NAME'] ='taller_pro';

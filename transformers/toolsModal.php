@@ -60,4 +60,18 @@ class toolsModal
         }
     }
 
+    public function replaceArgID(string $texto): string
+    {
+        return str_replace("*", "'", $texto);
+    }
+
+    public function transformSpaces(string $texto): string
+    {
+        return str_replace(" ", "#", $texto);
+    }
+    
+    public function returnSpaces(string $texto): string
+    {
+        return str_replace("#", " ", $texto);
+    }
 }

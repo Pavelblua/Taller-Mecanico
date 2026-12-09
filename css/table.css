@@ -20,9 +20,23 @@
     vertical-align: middle;
 }
 
-.table tbody tr{
+.table tbody tr {
     text-align: center;
     color: var(--terciary);
+}
+
+/* Contenedor con altura fija y scroll */
+.table-scroll {
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+/* Encabezado fijo mientras se hace scroll */
+.table-scroll thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    box-shadow: 0 2px 0 var(--line); /* reemplaza el border-bottom, que no se mantiene en sticky */
 }
 
 @media (max-width: 767.98px) {

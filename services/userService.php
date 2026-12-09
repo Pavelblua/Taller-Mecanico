@@ -30,7 +30,7 @@ class userService
             $user->setId_estado(1);
             $user->setEstado('ACTIVO');
 
-             $userVal = $rep->detailUser($user);
+            $userVal = $rep->detailUser($user);
             if ($userVal->getId_usuario() !== null) {
                 $userDTO = $resp->mapEntityToDTO($userVal, $userDTO);
                 $status->setStatus(0)
@@ -66,24 +66,25 @@ class userService
         }
     }
 
-    public function createUserFront(UserEntity $userEntity){
-        try{
-        $user_val = new UserEntity();
-        $rep = new userRep();
-        $status = new statusEntity();
-        $user_val = $rep->detailUser($userEntity);
-        if($user_val->getId_usuario()!==null){
-            $status->setStatus(0)
+    public function createUserFront(UserEntity $userEntity)
+    {
+        try {
+            $user_val = new UserEntity();
+            $rep = new userRep();
+            $status = new statusEntity();
+            $user_val = $rep->detailUser($userEntity);
+            if ($user_val->getId_usuario() !== null) {
+                $status->setStatus(0)
                     ->setMessage('El usuario ya existe')
-                    ->setMessage_code(409);            
-        } else {
-            $userEntity = $rep->createUser($userEntity);
-            $status->setStatus(1)
-                ->setMessage('El usuario fue creado')
-                ->setMessage_code(201);
-        }
+                    ->setMessage_code(409);
+            } else {
+                $userEntity = $rep->createUser($userEntity);
+                $status->setStatus(1)
+                    ->setMessage('El usuario fue creado')
+                    ->setMessage_code(201);
+            }
         } catch (\Exception $e) {
-            
+
             $status->setStatus(0)
                 ->setMessage('Error al crear el usuario')
                 ->setMessage_code(500)
@@ -93,8 +94,9 @@ class userService
         return $status;
     }
 
-    public function updateUser(UserDTO $userDTO){
-        try{
+    public function updateUser(UserDTO $userDTO)
+    {
+        try {
             $user = new UserEntity();
             $status = new statusEntity();
             $rep = new userRep();
@@ -103,15 +105,15 @@ class userService
 
             $user = $resp->mapDTOToEntity($userDTO, $user);
             $user->setId_tipo_doc($ad->getIdTypeDocument($user->getTipo_doc()));
-            if($user->getId_dep()!=null && $user->getId_prov()!=null and $user->getId_dist()!=null){
+            if ($user->getId_dep() != null && $user->getId_prov() != null and $user->getId_dist() != null) {
 
-            } else{
+            } else {
                 $user->setId_dep(null);
                 $user->setId_prov(null);
                 $user->setId_dist(null);
             }
             $rep->updateUser($user);
-        }catch(\Exception $e){
+        } catch (\Exception $e) {
             $status = new statusEntity();
             $status->setStatus(0)
                 ->setMessage('Error al actualizar el usuario')
@@ -123,19 +125,20 @@ class userService
             $resp->sendEntity($status);
         }
     }
-    
-    public function updateUserFront(UserEntity $user){
-     $status = new statusEntity();
-     $rep = new userRep();
-    
-    try{
+
+    public function updateUserFront(UserEntity $user)
+    {
+        $status = new statusEntity();
+        $rep = new userRep();
+
+        try {
             $status = new statusEntity();
             $rep = new userRep();
             $rep->updateUser($user);
             $status->setStatus(1)
                 ->setMessage('El usuario fue actualizado')
                 ->setMessage_code(201);
-        }catch(\Exception $e){
+        } catch (\Exception $e) {
             $status = new statusEntity();
             $status->setStatus(0)
                 ->setMessage('Error al actualizar el usuario')
